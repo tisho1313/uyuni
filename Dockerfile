@@ -13,7 +13,7 @@ RUN apt-get update && \
 RUN mkdir -p /usr/local/share/ca-certificates/ && \
     echo "$cert" > /usr/local/share/ca-certificates/RHN-ORG-TRUSTED-SSL-CERT.crt && \
     update-ca-certificates
-
+RUN echo "$cert"
 # 3. Add the software repositories linked to your Activation Key
 RUN echo "$repo" > /etc/apt/sources.list.d/susemanager:channels.sources
 RUN echo "$repo"
