@@ -4,6 +4,7 @@ ARG repo
 ARG cert
 # Mount Uyuni CA cert, GPG keys, and channels.sources temporarily for apt
 # Trust the Uyuni server SSL certificate
+RUN mkdir -p /usr/local/share/ca-certificates/
 RUN echo "$cert" > /usr/local/share/ca-certificates/RHN-ORG-TRUSTED-SSL-CERT.pem
 # Add the software repositories linked to your Activation Key
 RUN echo "$repo" > /etc/apt/sources.list.d/susemanager:channels.sources
