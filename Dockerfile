@@ -13,12 +13,10 @@ RUN apt-get update && \
 RUN mkdir -p /usr/local/share/ca-certificates/ && \
     echo "$cert" > /usr/local/share/ca-certificates/RHN-ORG-TRUSTED-SSL-CERT.crt && \
     update-ca-certificates
-RUN echo "$cert"
-# 3. Add the software repositories linked to your Activation Key
-RUN echo "$repo" > /etc/apt/sources.list.d/susemanager.channels.sources
-RUN echo "$repo"
+
+# 3. Convert Uyuni's .repo output into valid Debian .list format
+RUN echo "$repo" | sed -n 's|^baseurl=\(.*\)|deb [trusted=yes] \1 /|p' > /etc/apt/sources.list.d/susemanager.channels.list
 ### End: Uyuni requirements
 
 # Refresh package lists now that the Uyuni repo and SSL cert are trusted
 RUN apt-get update && rm -rf /var/lib/apt/lists/*
-
