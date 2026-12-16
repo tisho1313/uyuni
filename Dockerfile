@@ -16,6 +16,7 @@ RUN mkdir -p /usr/local/share/ca-certificates/ && \
 
 # 3. Add the software repositories linked to your Activation Key
 RUN echo "$repo" > /etc/apt/sources.list.d/susemanager:channels.sources
+RUN echo "$repo"
 ### End: Uyuni requirements
 
 # Refresh package lists now that the Uyuni repo and SSL cert are trusted
