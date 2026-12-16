@@ -4,11 +4,13 @@ FROM debian:12
 ARG repo
 ARG cert
 
+
 # 1. Install ca-certificates FIRST so apt can verify HTTPS Uyuni repositories
 RUN apt-get update && \
     apt-get install -y --no-install-recommends ca-certificates && \
     rm -rf /var/lib/apt/lists/*
-
+RUN rm -f /etc/apt/sources.list.d/debian.sources
+RUN rm -f /etc/apt/sources.list
 # 2. Trust the Uyuni server SSL certificate (must end in .crt for update-ca-certificates)
 RUN mkdir -p /usr/local/share/ca-certificates/ && \
     echo "$cert" > /usr/local/share/ca-certificates/RHN-ORG-TRUSTED-SSL-CERT.crt && \
