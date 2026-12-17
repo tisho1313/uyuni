@@ -3,8 +3,6 @@ FROM debian:12
 ### Begin: Required by Uyuni to inject the activation key's repos and SSL cert
 ARG repo
 ARG cert
-
-
 # 1. Install ca-certificates FIRST so apt can verify HTTPS Uyuni repositories
 RUN apt-get update && \
     apt-get install -y --no-install-recommends ca-certificates && \
@@ -21,5 +19,6 @@ RUN mkdir -p /usr/local/share/ca-certificates/ && \
 ### End: Uyuni requirements
 RUN echo "$repo"
 # Refresh package lists now that the Uyuni repo and SSL cert are trusted
-RUN apt-get update && RUN apt-get install -y curl
+RUN apt-get update
+RUN apt-get install -y curl
 RUN rm -rf /var/lib/apt/lists/*
