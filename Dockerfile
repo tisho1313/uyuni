@@ -21,5 +21,5 @@ RUN mkdir -p /usr/local/share/ca-certificates/ && \
 ### End: Uyuni requirements
 RUN echo "$repo"
 # Refresh package lists now that the Uyuni repo and SSL cert are trusted
-RUN apt-get install -y curl
-RUN apt-get update && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && RUN apt-get install -y curl
+RUN rm -rf /var/lib/apt/lists/*
