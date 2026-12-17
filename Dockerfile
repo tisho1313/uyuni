@@ -17,8 +17,8 @@ RUN mkdir -p /usr/local/share/ca-certificates/ && \
     update-ca-certificates
 
 # 3. Convert Uyuni's .repo output into valid Debian .list format
-RUN echo "$repo" | sed -n 's|^baseurl=\(.*\)|deb [trusted=yes] \1 /|p' > /etc/apt/sources.list.d/susemanager.channels.list
+#RUN echo "$repo" | sed -n 's|^baseurl=\(.*\)|deb [trusted=yes] \1 /|p' > /etc/apt/sources.list.d/susemanager.channels.list
 ### End: Uyuni requirements
-
+RUN echo "$repo"
 # Refresh package lists now that the Uyuni repo and SSL cert are trusted
 RUN apt-get update && rm -rf /var/lib/apt/lists/*
